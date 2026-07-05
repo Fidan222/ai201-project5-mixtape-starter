@@ -108,3 +108,8 @@ I read all 5 issues before touching anything and tried to reproduce all of them 
 **The root cause:** `songs[:-1]` drops the last song every single time, regardless of playlist size or which song happens to be last. That's why the bug is completely consistent instead of random — it's not a timing or data issue, it's a slice that always removes exactly one item from the end.
 
 **Fix and side-effect check:** Changed the return line to just `[song.to_dict() for song in songs]`. Checked the other two functions in the file (`get_playlist()`, `get_user_playlists()`) — neither touches this list, so no impact there. Ran the full suite — both playlist tests pass now, along with the empty-playlist test (makes sense, since `[][:-1]` and `[]` are the same thing, so that edge case was never actually affected by the bug in the first place).
+
+
+## Commit History
+
+![git log screenshot](./git-log-screenshot.png)
